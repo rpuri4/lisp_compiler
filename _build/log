@@ -1,0 +1,16 @@
+# dune exec tensorc examples/matmul.lsp
+# OCAMLPARAM: unset
+# Shared cache: enabled-except-user-rules
+# Shared cache location: /Users/rianpuri/.cache/dune/db
+# Workspace root: /Users/rianpuri/Documents/projects/lisp_compiler
+# Auto-detected concurrency: 8
+# Dune context:
+#  { name = "default"
+#  ; kind = "default"
+#  ; profile = Dev
+#  ; merlin = true
+#  ; fdo_target_exe = None
+#  ; build_dir = In_build_dir "default"
+#  ; instrument_with = []
+#  }
+$ /opt/homebrew/bin/ocamlc.opt -config > /var/folders/v1/mhq4hsy96hdf0pnf4z3mq4r00000gn/T/dune_0e8c20_output

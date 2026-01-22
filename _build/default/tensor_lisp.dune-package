@@ -1,0 +1,117 @@
+(lang dune 3.20)
+(name tensor_lisp)
+(sections (lib .) (libexec .) (bin ../../bin) (doc ../../doc/tensor_lisp))
+(files
+ (lib
+  (META
+   arena.ml
+   ast.ml
+   autodiff.ml
+   bytecode.ml
+   compiler.ml
+   dune-package
+   opam
+   openblas.ml
+   parser.ml
+   tensor.ml
+   tensor_lisp.a
+   tensor_lisp.cma
+   tensor_lisp.cmi
+   tensor_lisp.cmt
+   tensor_lisp.cmx
+   tensor_lisp.cmxa
+   tensor_lisp.ml
+   tensor_lisp__Arena.cmi
+   tensor_lisp__Arena.cmt
+   tensor_lisp__Arena.cmx
+   tensor_lisp__Ast.cmi
+   tensor_lisp__Ast.cmt
+   tensor_lisp__Ast.cmx
+   tensor_lisp__Autodiff.cmi
+   tensor_lisp__Autodiff.cmt
+   tensor_lisp__Autodiff.cmx
+   tensor_lisp__Bytecode.cmi
+   tensor_lisp__Bytecode.cmt
+   tensor_lisp__Bytecode.cmx
+   tensor_lisp__Compiler.cmi
+   tensor_lisp__Compiler.cmt
+   tensor_lisp__Compiler.cmx
+   tensor_lisp__Openblas.cmi
+   tensor_lisp__Openblas.cmt
+   tensor_lisp__Openblas.cmx
+   tensor_lisp__Parser.cmi
+   tensor_lisp__Parser.cmt
+   tensor_lisp__Parser.cmx
+   tensor_lisp__Tensor.cmi
+   tensor_lisp__Tensor.cmt
+   tensor_lisp__Tensor.cmx
+   tensor_lisp__Typecheck.cmi
+   tensor_lisp__Typecheck.cmt
+   tensor_lisp__Typecheck.cmx
+   tensor_lisp__Vm.cmi
+   tensor_lisp__Vm.cmt
+   tensor_lisp__Vm.cmx
+   typecheck.ml
+   vm.ml))
+ (libexec (tensor_lisp.cmxs))
+ (bin (tensorc))
+ (doc (README.md)))
+(library
+ (name tensor_lisp)
+ (kind normal)
+ (archives (byte tensor_lisp.cma) (native tensor_lisp.cmxa))
+ (plugins (byte tensor_lisp.cma) (native tensor_lisp.cmxs))
+ (native_archives tensor_lisp.a)
+ (main_module_name Tensor_lisp)
+ (modes byte native)
+ (modules
+  (wrapped
+   (group
+    (alias
+     (obj_name tensor_lisp)
+     (visibility public)
+     (kind alias)
+     (source (path Tensor_lisp) (impl (path tensor_lisp.ml-gen))))
+    (name Tensor_lisp)
+    (modules
+     (module
+      (obj_name tensor_lisp__Arena)
+      (visibility public)
+      (source (path Arena) (impl (path arena.ml))))
+     (module
+      (obj_name tensor_lisp__Ast)
+      (visibility public)
+      (source (path Ast) (impl (path ast.ml))))
+     (module
+      (obj_name tensor_lisp__Autodiff)
+      (visibility public)
+      (source (path Autodiff) (impl (path autodiff.ml))))
+     (module
+      (obj_name tensor_lisp__Bytecode)
+      (visibility public)
+      (source (path Bytecode) (impl (path bytecode.ml))))
+     (module
+      (obj_name tensor_lisp__Compiler)
+      (visibility public)
+      (source (path Compiler) (impl (path compiler.ml))))
+     (module
+      (obj_name tensor_lisp__Openblas)
+      (visibility public)
+      (source (path Openblas) (impl (path openblas.ml))))
+     (module
+      (obj_name tensor_lisp__Parser)
+      (visibility public)
+      (source (path Parser) (impl (path parser.ml))))
+     (module
+      (obj_name tensor_lisp__Tensor)
+      (visibility public)
+      (source (path Tensor) (impl (path tensor.ml))))
+     (module
+      (obj_name tensor_lisp__Typecheck)
+      (visibility public)
+      (source (path Typecheck) (impl (path typecheck.ml))))
+     (module
+      (obj_name tensor_lisp__Vm)
+      (visibility public)
+      (source (path Vm) (impl (path vm.ml))))))
+   (wrapped true))))

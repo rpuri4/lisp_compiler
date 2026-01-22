@@ -1,0 +1,4 @@
+(library
+ (name tensor_lisp)
+ (public_name tensor_lisp)
+)

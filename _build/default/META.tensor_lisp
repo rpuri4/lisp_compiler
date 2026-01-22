@@ -1,0 +1,6 @@
+description = ""
+requires = ""
+archive(byte) = "tensor_lisp.cma"
+archive(native) = "tensor_lisp.cmxa"
+plugin(byte) = "tensor_lisp.cma"
+plugin(native) = "tensor_lisp.cmxs"
